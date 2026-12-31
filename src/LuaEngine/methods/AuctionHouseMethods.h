@@ -371,7 +371,7 @@ namespace LuaAuctionHouse
             stmt->SetData(2, auction->Id);
             trans->Append(stmt);
 
-            player->GetSession()->SendAuctionCommandResult(auction->Id, AUCTION_PLACE_BID, ERR_AUCTION_OK, 0);
+            player->GetSession()->SendAuctionCommandResult(auction, AUCTION_PLACE_BID, ERR_AUCTION_OK);
         }
         else
         {
@@ -393,7 +393,7 @@ namespace LuaAuctionHouse
             sAuctionMgr->SendAuctionWonMail(auction, trans);
             sScriptMgr->OnAuctionSuccessful(auctionHouse, auction);
 
-            player->GetSession()->SendAuctionCommandResult(auction->Id, AUCTION_PLACE_BID, ERR_AUCTION_OK);
+            player->GetSession()->SendAuctionCommandResult(auction, AUCTION_PLACE_BID, ERR_AUCTION_OK);
 
             auction->DeleteFromDB(trans);
             sAuctionMgr->RemoveAItem(auction->item_guid);
