@@ -5435,7 +5435,7 @@ namespace LuaPlayer
             ALE::Push(L, false);
             return 1;
         }
-        ALE::Push(L, player->GetGlobalCooldownMgr().HasGlobalCooldown(info));
+        ALE::Push(L, player->GetSpellHistory()->HasGlobalCooldown(info));
         return 1;
     }
 
